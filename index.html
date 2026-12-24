@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#143f3b" />
+  <title>Paise Pataka | Daily Money Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-art">
+      <div class="art-sun"></div>
+      <div class="auth-copy">
+        <span class="eyebrow">YOUR MONEY, YOUR STORY</span>
+        <h1>Make every<br><em>rupee</em> count.</h1>
+        <p>A little daily money ritual. A brighter picture of where your wealth goes.</p>
+        <div class="mini-pill">✦ Made for the everyday Indian wallet</div>
+      </div>
+      <div class="auth-motif">✺　❋　✿　✺　❋</div>
+    </div>
+    <div class="auth-panel">
+      <div class="brand"><span class="brand-mark">₹</span><span>paise<span class="brand-accent">pataka</span></span></div>
+      <div class="auth-heading">
+        <span class="eyebrow" id="authEyebrow">WELCOME BACK</span>
+        <h2 id="authTitle">Your money journal<br>is waiting.</h2>
+        <p id="authSubtitle">Sign in to pick up where you left off.</p>
+      </div>
+      <form id="authForm">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" placeholder="e.g. rupee_ranger" required minlength="3" />
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="At least 6 characters" required minlength="6" />
+        <button class="btn btn-primary auth-submit" id="authSubmit" type="submit">Sign in <span>↗</span></button>
+      </form>
+      <p class="auth-switch" id="authSwitch">New around here? <button type="button" id="switchAuth">Create an account</button></p>
+      <p class="auth-note">Demo mode: your account and entries stay in this browser.</p>
+      <div class="auth-flower">✿</div>
+    </div>
+  </div>
+
+  <main id="app" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">₹</span><span>paise<span class="brand-accent">pataka</span></span></div>
+      <div class="topbar-right">
+        <span class="today-label" id="todayLabel"></span>
+        <div class="user-chip"><span class="avatar" id="userAvatar">P</span><span id="welcomeName">Hello!</span></div>
+        <button class="icon-btn" id="logoutBtn" title="Sign out" aria-label="Sign out">↗</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-text">
+        <span class="eyebrow light">THE DAILY RUPEE RITUAL</span>
+        <h1>Small entries.<br><em>Big-picture</em> money.</h1>
+        <p>Track the flow, notice the patterns, and give every rupee a destination.</p>
+        <div class="hero-stats">
+          <div><strong id="streakCount">0</strong><span>day streak 🔥</span></div>
+          <div class="stat-divider"></div>
+          <div><strong id="monthCount">0</strong><span>entries this month</span></div>
+        </div>
+      </div>
+      <div class="hero-illustration" aria-hidden="true">
+        <div class="sun-disc"></div><div class="arch arch-one"></div><div class="arch arch-two"></div>
+        <div class="temple-roof">✿　✺　✿</div><div class="temple-columns"><i></i><i></i><i></i></div>
+        <div class="temple-base"></div><div class="coin coin-one">₹</div><div class="coin coin-two">₹</div>
+        <span class="spark spark-one">✦</span><span class="spark spark-two">✧</span>
+      </div>
+      <div class="hero-pattern"></div>
+    </section>
+
+    <section class="quote-strip" id="dailyQuote"><span class="quote-icon">✺</span><span>Every rupee has a story. Give yours a good ending.</span><span class="quote-spark">✦</span></section>
+
+    <section class="summary-grid">
+      <article class="summary-card income-card"><div class="summary-top"><span>Money in</span><span class="summary-icon">↙</span></div><strong id="totalCredit">₹0</strong><small>Credits received</small></article>
+      <article class="summary-card expense-card"><div class="summary-top"><span>Money out</span><span class="summary-icon">↗</span></div><strong id="totalDebit">₹0</strong><small>Debits spent</small></article>
+      <article class="summary-card debt-card"><div class="summary-top"><span>Debt balance</span><span class="summary-icon">◈</span></div><strong id="totalDebt">₹0</strong><small>Borrowed and not yet settled</small></article>
+      <article class="summary-card lent-card"><div class="summary-top"><span>Out with others</span><span class="summary-icon">♡</span></div><strong id="totalLent">₹0</strong><small>Money you have lent</small></article>
+    </section>
+
+    <section class="workspace">
+      <div class="main-column">
+        <div class="section-heading">
+          <div><span class="eyebrow">YOUR MONEY TRAIL</span><h2>Transactions <span class="tiny-flower">✿</span></h2></div>
+          <button class="btn btn-primary" id="addTopBtn">＋ Add entry</button>
+        </div>
+        <nav class="tabs" aria-label="Transaction filters">
+          <button class="tab active" data-filter="all">All entries <span id="countAll">0</span></button>
+          <button class="tab" data-filter="debit">Debit</button>
+          <button class="tab" data-filter="credit">Credit</button>
+          <button class="tab" data-filter="debt">Debt</button>
+          <button class="tab" data-filter="lent">Lent</button>
+        </nav>
+        <div class="transaction-list" id="transactionList"></div>
+      </div>
+
+      <aside class="side-column">
+        <section class="calendar-card">
+          <div class="section-heading compact"><div><span class="eyebrow">SHOW UP DAILY</span><h3>Your streak map</h3></div><span class="calendar-flower">✿</span></div>
+          <div class="calendar-head"><button id="prevMonth" aria-label="Previous month">‹</button><strong id="calendarMonth"></strong><button id="nextMonth" aria-label="Next month">›</button></div>
+          <div class="weekdays"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span class="sunday-label">Sun</span></div>
+          <div class="calendar-days" id="calendarDays"></div>
+          <div class="calendar-legend"><span><i class="legend-dot active-dot"></i> Logged a change</span><span><i class="legend-dot sunday-dot"></i> Sunday</span></div>
+          <p class="calendar-note">A day lights up when you add, edit, or delete an entry.</p>
+        </section>
+        <section class="quick-card">
+          <span class="eyebrow">A QUICK NUDGE</span>
+          <p id="nudgeText">Your future self called. They said, “Please keep the receipts.”</p>
+          <span class="nudge-doodle">☼　✿　₹</span>
+        </section>
+      </aside>
+    </section>
+    <footer>Made with <span>✿</span> and a little financial discipline. <small>Paise Pataka · Your local money journal</small></footer>
+  </main>
+
+  <div class="modal-backdrop hidden" id="entryModal">
+    <section class="entry-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <span class="eyebrow">WRITE IT DOWN</span>
+      <h2 id="modalTitle">Add a money entry</h2>
+      <p class="modal-subtitle">No amount is too small to keep track of.</p>
+      <form id="entryForm">
+        <div class="form-grid">
+          <div class="field full"><label for="entryTitle">What was it for?</label><input id="entryTitle" placeholder="e.g. Filter coffee, salary, rent" required maxlength="60"></div>
+          <div class="field"><label for="entryAmount">Amount (₹)</label><input id="entryAmount" type="number" min="0.01" step="0.01" placeholder="250" required></div>
+          <div class="field"><label for="entryType">Entry type</label><select id="entryType"><option value="debit">Debit · I spent</option><option value="credit">Credit · I received</option><option value="debt">Debt · I borrowed</option><option value="lent">Lent · I gave a loan</option></select></div>
+          <div class="field"><label for="entryDate">Date</label><input id="entryDate" type="date" required></div>
+          <div class="field"><label for="entryCategory">Category</label><select id="entryCategory"><option>Food</option><option>Travel</option><option>Home</option><option>Shopping</option><option>Health</option><option>Education</option><option>Salary</option><option>Business</option><option>Family</option><option>Other</option></select></div>
+          <div class="field full"><label for="entryNote">Note <span>(optional)</span></label><input id="entryNote" placeholder="A little context for future you"></div>
+        </div>
+        <button class="btn btn-primary save-entry" type="submit">Save this entry <span>✦</span></button>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
